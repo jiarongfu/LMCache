@@ -310,7 +310,7 @@ class LocalDiskBackend(StorageBackendInterface):
         """
         Load bytearray from disk.
         """
-        logger.debug("kvformattest fmt: %s", fmt.name)
+        logger.debug("kvformattest fmt: %s", fmt.fmtTestLabel)
         memory_obj = self.local_cpu_backend.allocate(shape, dtype, fmt)
 
         if memory_obj is None:
