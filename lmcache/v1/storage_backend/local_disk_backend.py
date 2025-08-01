@@ -310,7 +310,9 @@ class LocalDiskBackend(StorageBackendInterface):
         """
         Load bytearray from disk.
         """
+        logger.debug("kvformattest fmt: %s", fmt.name)
         memory_obj = self.local_cpu_backend.allocate(shape, dtype, fmt)
+
         if memory_obj is None:
             logger.debug("Memory allocation failed during async disk load.")
             return None

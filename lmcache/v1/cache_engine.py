@@ -82,6 +82,7 @@ class LMCacheEngine:
         memory_allocator: MemoryAllocatorInterface,
         token_database: TokenDatabase,
         gpu_connector: GPUConnectorInterface,
+        # layerwise: bool = False,
     ):
         logger.info(f"Creating LMCacheEngine with config: {config}")
         self.config = config
@@ -120,6 +121,7 @@ class LMCacheEngine:
                 self.memory_allocator,
                 self.lmcache_worker,
                 self.lookup_server,
+                # layerwise,
             )  # type: ignore[assignment]
 
         if self.enable_p2p:
